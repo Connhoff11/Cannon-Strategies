@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cannon Cofounder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .left {
+            flex: 1;
+        }
+        .right {
+            flex: 1;
+            border-left: 2px solid #ddd;
+            padding-left: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        select, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        .response-box {
+            white-space: pre-wrap;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Cannon Cofounder</h1>
+<p>Your AI-powered business partner.</p>
+
+<div class="container">
+    <div class="left">
+        <form method="post" action="/analyze">
+            <label><strong>Mode:</strong></label>
+            <select name="mode">
+                <option value="idea" {% if selected_mode == "idea" %}selected{% endif %}>Idea Engine</option>
+                <option value="market" {% if selected_mode == "market" %}selected{% endif %}>Market Intel</option>
+                <option value="competitor" {% if selected_mode == "competitor" %}selected{% endif %}>Competitor Radar</option>
+                <option value="automation" {% if selected_mode == "automation" %}selected{% endif %}>Automation Architect</option>
+                <option value="pitch" {% if selected_mode == "pitch" %}selected{% endif %}>Pitch & Plan Studio</option>
+            </select>
+
+            <textarea name="user_input" placeholder="Describe a business idea, market, workflow, competitor, or pitch need...">{{ user_input }}</textarea>
+
+            <button type="submit">Run Analysis</button>
+        </form>
+    </div>
+
+    <div class="right">
+        <h3>AI Output:</h3>
+        <div class="response-box">
+            {{ response_text if response_text else "The AI's analysis will appear here." }}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
